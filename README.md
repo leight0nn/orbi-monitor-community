@@ -1,0 +1,37 @@
+# Orbi Monitor Community
+
+[Download the beta](https://github.com/leight0nn/orbi-monitor-community/releases/tag/v0.1.0-beta) · [Ask a question](https://github.com/leight0nn/orbi-monitor-community/discussions) · [Report a bug or compatibility result](https://github.com/leight0nn/orbi-monitor-community/issues/new/choose)
+
+Is it the Wi-Fi, the gateway, or something farther away? Run a comparison from the computer experiencing trouble, then repeat over Ethernet. No Orbi login, cloud account, or router changes required. This is an independent project, not affiliated with NETGEAR.
+
+## Start here
+
+1. Connect the computer to your home network. Use a supported Python 3 release (3.11 or later recommended) and make sure the operating system’s `ping` command is available. On minimal Linux systems you may need `iputils-ping` and `iproute2`. Use a regular account, not administrator privileges.
+2. Extract the community ZIP and open its folder. On Windows run `py -3 app.py`; on macOS or Linux run `python3 app.py`. The dashboard opens at http://127.0.0.1:8767/. No Python packages are required. If the port is busy, add `--port 8768`.
+3. Choose a mode. Verify the suggested address; VPNs, multiple network adapters and guest networks can change which route is used. Only test systems you own or are authorized to check.
+
+| How the network works | Orbi field | Gateway field |
+|---|---|---|
+| Orbi routes, including IP passthrough | Orbi LAN address | ISP box management address if reachable, otherwise blank |
+| Orbi in access point mode | Orbi management address from the gateway’s client list | Main router / default gateway |
+
+Use private IPv4 addresses for local devices. If a bridged modem cannot respond, leave the optional gateway blank. For the Internet check, use a public IPv4 address that answers ping. The default is Cloudflare’s 1.1.1.1. The app also asks your system resolver for example.com. Those requests are visible to their destinations. No usage analytics or automatic uploads.
+
+4. Start monitoring. The first check takes several seconds. Keep the process running and computer awake. Closing the browser does **not** stop monitoring. Press Ctrl+C in the terminal to stop. Relaunch to resume with saved settings. Use `--no-browser` to suppress browser launch.
+
+## Read the results
+
+- **Orbi and Internet both lose replies:** repeat near the primary unit, then wired to the same unit with Wi-Fi off. If only the satellite location fails, check placement and backhaul. These are end-to-end observations, not radio measurements.
+- **Orbi stays responsive but the Internet does not:** compare another public target and another device before contacting the ISP. A single destination can rate-limit ping. A management IP may ignore it altogether.
+- **IP checks work but DNS fails:** try the same website on a second device and compare resolver settings. One cached lookup cannot prove every site resolves.
+- **No measurements:** check `ping` permissions, network selection and target addresses. Unknown is not zero loss. Five pings per target give coarse samples, not continuous coverage. A successful check can miss brief interruptions. Router speeds and bandwidth are not inferred from latency.
+
+The app stores settings and samples in `~/.orbi-monitor/community.sqlite3`. Use `--data-dir PATH` for a separate profile. Changing targets, mode or interval starts a separate view; restore the same settings to return. Old samples are pruned on collection after 30 days. Charts, events and the share report use at most the latest 2,016 checks for the selected settings. Events reflect transitions in this window, not system notifications. To erase the history, stop the app and delete its dedicated data folder. Never publish that folder.
+
+## Get involved
+
+Read [support](SUPPORT.md), [contributing](CONTRIBUTING.md), [security](SECURITY.md) and the [code of conduct](CODE_OF_CONDUCT.md). Help validate another Orbi model, gateway, operating system or ping locale. Use **Get help** to review a summary before sharing. Do not attach your database or raw screenshots. The app is computer-local; don’t expose the server to a network.
+
+**Beta status:** Tested on a live macOS network. Windows and Linux ping parsing has been tested with sample output, not live machines. Wi-Fi link detection is limited to macOS; unsupported readings display as unknown. Contributions and compatibility reports are welcome. Released under the [MIT License](LICENSE).
+
+For offline tests from source: `python3 -m unittest discover`. Optional Chrome smoke test with Playwright: run the app with an empty temporary data directory and `--no-browser`, create a `data` folder for screenshots, then run `python3 browser_check.py http://127.0.0.1:8767/ ORBI_IP GATEWAY_IP` with your own addresses. This starts real probes.
