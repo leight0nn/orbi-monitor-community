@@ -8,7 +8,11 @@ When a video call freezes, is it your Wi-Fi or your internet connection? **Orbi 
 
 ## Dashboard screenshots
 
-Both screenshots show the same hour of simulated data. The latest check looks healthy, but the charts show why a video call might have frozen earlier.
+**Network setup** — Choose how your Orbi connects to the internet and how often to check it. The addresses shown are examples. Use your own network’s addresses, and leave the gateway blank if you’re in router mode and don’t know it.
+
+![Orbi Monitor setup in router mode with example Orbi and gateway addresses, an internet test destination, a one-minute interval and the Start monitoring button.](docs/dashboard-setup.png)
+
+The next two screenshots show the same hour of simulated data. The latest check looks healthy, but the charts show why a video call might have frozen earlier.
 
 **Overview · Light mode** — See the latest response times, missed replies and name lookup result, along with a suggested next step.
 
