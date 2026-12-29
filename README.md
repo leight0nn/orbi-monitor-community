@@ -4,6 +4,12 @@
 
 Is it the Wi-Fi, the gateway, or something farther away? Run a comparison from the computer experiencing trouble, then repeat over Ethernet. No Orbi login, cloud account, or router changes required. This is an independent project, not affiliated with NETGEAR.
 
+## Get help from Claude, ChatGPT or another assistant
+
+[Download the Orbi troubleshooting skill](https://github.com/leight0nn/orbi-monitor-community/releases/download/v0.1.0-beta/orbi-troubleshoot.zip) · [Setup and plain-text option](AGENT-SKILLS.md)
+
+Open **Get help → Copy report**, review the summary, then paste it into your assistant with a description of the problem. The skill explains what the numbers mean and suggests one comparison at a time. It does not connect to your network or send the report automatically.
+
 ## Start here
 
 1. Connect the computer to your home network. Use a supported Python 3 release (3.11 or later recommended) and make sure the operating system’s `ping` command is available. On minimal Linux systems you may need `iputils-ping` and `iproute2`. Use a regular account, not administrator privileges.
