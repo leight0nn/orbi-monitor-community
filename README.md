@@ -6,6 +6,18 @@ When a video call freezes, is it your Wi-Fi or your internet connection? **Orbi 
 
 [Download the beta](https://github.com/leight0nn/orbi-monitor-community/releases/tag/v0.1.0-beta) · [Setup](#start-here) · [Ask a question](https://github.com/leight0nn/orbi-monitor-community/discussions) · [Report a bug](https://github.com/leight0nn/orbi-monitor-community/issues/new/choose)
 
+## Dashboard screenshots
+
+Both screenshots show the same hour of simulated data. The latest check looks healthy, but the charts show why a video call might have frozen earlier.
+
+**Overview · Light mode** — See the latest response times, missed replies and name lookup result, along with a suggested next step.
+
+![Light dashboard showing a healthy latest check, three response-time cards, a successful DNS check and two earlier spikes in internet latency.](docs/dashboard-overview.png)
+
+**Latency and packet loss · Dark mode** — Hover over a spike to compare all three destinations. Here, the internet response took 93.8 ms while the Orbi and gateway stayed responsive. Only the internet check missed replies. Try a second internet destination before assuming the ISP is at fault.
+
+![Dark dashboard with a tooltip showing 3.8 ms to the Orbi, 12.1 ms to the gateway and 93.8 ms to the internet. Only the internet row shows packet loss.](docs/dashboard-charts.png)
+
 ## How it works
 
 When you open a website, your computer sends a request over Wi-Fi or Ethernet to your Orbi. In a typical home setup, the Orbi passes it to the **gateway** (the box connecting your home to your provider). Your **internet service provider (ISP)** carries it toward the website. The response travels back to your computer.
