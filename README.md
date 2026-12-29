@@ -4,6 +4,12 @@
 
 Is it the Wi-Fi, the gateway, or something farther away? Run a comparison from the computer experiencing trouble, then repeat over Ethernet. No Orbi login, cloud account, or router changes required. This is an independent project, not affiliated with NETGEAR.
 
+## Security: verify before you run
+
+Review **any repository, including this one**, before running code or installing an AI skill. [Check the download and compare it with the source](SECURITY.md#verify-the-download) using tools already on your computer.
+
+**Never upload passwords or credentials.** The app and skill do not need them. Keep router backups, screenshots, logs and your monitoring database out of GitHub and AI chats. Review even a redacted summary before sharing.
+
 ## Get help from Claude, ChatGPT or another assistant
 
 [Download the Orbi troubleshooting skill](https://github.com/leight0nn/orbi-monitor-community/releases/download/v0.1.0-beta/orbi-troubleshoot.zip) · [Setup and plain-text option](AGENT-SKILLS.md)

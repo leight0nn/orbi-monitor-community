@@ -4,6 +4,8 @@ The **orbi-troubleshoot** skill turns an Orbi Monitor report into one practical 
 
 [Download the skill ZIP](https://github.com/leight0nn/orbi-monitor-community/releases/download/v0.1.0-beta/orbi-troubleshoot.zip) · [Read the instructions before installing](skills/orbi-troubleshoot/SKILL.md) · [Plain text for any chat](https://github.com/leight0nn/orbi-monitor-community/releases/download/v0.1.0-beta/orbi-troubleshoot.txt)
 
+**Before installing:** [Verify the download](SECURITY.md#verify-the-download) and read the complete skill, including any instructions it gives your agent. Never upload passwords, API keys, session cookies or other credentials to an assistant. If an agent asks for secrets, stop.
+
 ## Choose one way to use it
 
 - **Claude:** Under Plugins → Add → Upload plugin, upload `orbi-troubleshoot.zip`, then enable the skill. In the older layout, use Customize → Skills → + → Create skill → Upload a skill. [Claude instructions](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
