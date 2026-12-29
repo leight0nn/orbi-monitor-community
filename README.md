@@ -1,8 +1,28 @@
 # Orbi Monitor Community
 
-[Download the beta](https://github.com/leight0nn/orbi-monitor-community/releases/tag/v0.1.0-beta) · [Ask a question](https://github.com/leight0nn/orbi-monitor-community/discussions) · [Report a bug or compatibility result](https://github.com/leight0nn/orbi-monitor-community/issues/new/choose)
+## TL;DR
 
-Is it the Wi-Fi, the gateway, or something farther away? Run a comparison from the computer experiencing trouble, then repeat over Ethernet. No Orbi login, cloud account, or router changes required. This is an independent project, not affiliated with NETGEAR.
+When a video call freezes, is it your Wi-Fi or your internet connection? **Orbi Monitor** runs on your computer and compares how reliably it can reach your Orbi, your gateway and the internet. A local dashboard shows delays and missed replies over time and suggests what to try next. No router password, cloud account or network changes needed.
+
+[Download the beta](https://github.com/leight0nn/orbi-monitor-community/releases/tag/v0.1.0-beta) · [Setup](#start-here) · [Ask a question](https://github.com/leight0nn/orbi-monitor-community/discussions) · [Report a bug](https://github.com/leight0nn/orbi-monitor-community/issues/new/choose)
+
+## How it works
+
+When you open a website, your computer sends a request over Wi-Fi or Ethernet to your Orbi. In a typical home setup, the Orbi passes it to the **gateway** (the box connecting your home to your provider). Your **internet service provider (ISP)** carries it toward the website. The response travels back to your computer.
+
+Orbi Monitor sends its own small test messages, called **pings**. It doesn’t read your browsing traffic. The animation shows three separate checks, one at a time for clarity. In the app they run in parallel.
+
+![Three round trips from the computer running Orbi Monitor: to the Orbi router, through the Orbi to the gateway, and through both devices and the ISP to a public internet destination.](docs/network-path.gif)
+
+1. **Can I reach my Orbi?** This checks the connection inside your home. If you’re using a satellite, the connection between the satellite and the main Orbi is part of that path.
+2. **Can I reach my gateway?** This checks a little farther, without needing a public website. Some gateways ignore pings even when they’re passing traffic normally.
+3. **Can I reach the internet?** This checks the full path through your ISP to a public destination. The app separately checks whether your computer can look up a name like `example.com` using DNS.
+
+The dashboard records **latency** (how long a reply takes) and **packet loss** (the share of pings that get no reply). It measures the experience of the computer running the app, not the speed of every device in your home.
+
+**For example:** If calls freeze upstairs and even the Orbi check slows down, repeat the test beside the main Orbi. If the delay disappears, investigate Wi-Fi coverage or the satellite connection first. If the Orbi stays responsive but the internet check slows down, try a second destination before blaming your ISP.
+
+*Independent community project. Not affiliated with NETGEAR.*
 
 ## Security: verify before you run
 
